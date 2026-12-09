@@ -7,32 +7,53 @@ on:
       - '.*/**'
   pull_request:
     types:
+      - opened
+      - reopened
       - ready_for_review
       - synchronize
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
-      - uses: actions/cache@v2
         with:
-          path: /opt/hostedtoolcache/dart
-          key: ${{ github.ref }}-${{ hashFiles('pubspec.yaml') }}
+          sdk: stable
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+      - run: dart --version
       - run: dart pub get
       - run: dart analyze
       - run: dart test
 
   format:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
-      - uses: actions/cache@v2
         with:
-          path: /opt/hostedtoolcache/dart
-          key: ${{ github.ref }}-${{ hashFiles('pubspec.yaml') }}
+          sdk: stable
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+      - run: dart --version
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed .
