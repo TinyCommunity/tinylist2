@@ -2,11 +2,11 @@
 
 > `tinylist2` is a small library that simplifies working with meta-arrangements commonly encountered in combinatorics, such as arrangements of combinations and permutations.
 
-A frok of [trotter](https://github.com/ram6ler/dart-trotter) by [Richard Ambler](https://github.com/ram6ler)
+A fork of [trotter](https://github.com/ram6ler/dart-trotter) by [Richard Ambler](https://github.com/ram6ler)
 
 `tinylist2` gives the developer access to pseudo-lists that 'contain' all selections (combinations, permutations, etc.) of objects taken from a specified list of items.
 
-The order of arrangements is based on the the order produced by the  [Steinhaus–Johnson–Trotter algorithm](https://en.wikipedia.org/wiki/Steinhaus%E2%80%93Johnson%E2%80%93Trotter_algorithm) for ordering permutations, which I have generalized to combinations and arrangements that allow for replacement after item selection.
+The order of arrangements is based on the order produced by the  [Steinhaus–Johnson–Trotter algorithm](https://en.wikipedia.org/wiki/Steinhaus%E2%80%93Johnson%E2%80%93Trotter_algorithm) for ordering permutations, which I have generalized to combinations and arrangements that allow for replacement after item selection.
 
 The following pseudo-list classes are available:
 * Combinations
@@ -130,13 +130,13 @@ for (final perm in perms.getRange(BigInt.zero, perms.length)) {
 ...
 ```
 
-Note: that this library arranges permutations similarly to the way [Steinhaus-Johnson-Trotter](https://en.wikipedia.org/wiki/Steinhaus%E2%80%93Johnson%E2%80%93Trotter_algorithm) algorithm arranges permutations. In fact, if we get the permutations of *all* the specified items, e.g. `var perms = Permutations(bagOfItems.length, bagOfItems);` in the above code, the arrangement of permutations is exactly what would have resulted from applying the S-J-T algorithm. The algorithms in this library have an advantage in that they do not iterate through all k - 1 permutations in order to determint the kth permutation, however.
+Note: that this library arranges permutations similarly to the way [Steinhaus-Johnson-Trotter](https://en.wikipedia.org/wiki/Steinhaus%E2%80%93Johnson%E2%80%93Trotter_algorithm) algorithm arranges permutations. In fact, if we get the permutations of *all* the specified items, e.g. `var perms = TinyList.permutation(bagOfItems.length, bagOfItems);` in the above code, the arrangement of permutations is exactly what would have resulted from applying the S-J-T algorithm. The algorithms in this library have an advantage in that they do not iterate through all k - 1 permutations in order to determine the kth permutation, however.
 
 ### Compositions
 
 A *composition* (or combination with replacement) is a selection of items for which order is *not* important and items *are* replaced after being selected.
 
-`TinyList<T>.composition` 'contains' all compositions of a set of items.
+`TinyList<T>.composition()` 'contains' all compositions of a set of items.
 
 ```dart
 final List<String> bagOfItems = <String>["a", "b", "c", "d", "e"];
