@@ -33,6 +33,14 @@ void main() {
             combos.indexOf(["e", "c", "a"]),
             BigInt.from(4),
           );
+          expect(
+            combos.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            combos.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
+          );
         },
       );
       test(
@@ -44,6 +52,14 @@ void main() {
           );
           expect(
             combos.contains(["a", "e", "g"]),
+            false,
+          );
+          expect(
+          	combos.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            combos.contains(["a", "b", "c", "d"]),
             false,
           );
         },
@@ -100,6 +116,14 @@ void main() {
             perms.indexOf(["e", "c", "a"]),
             BigInt.from(27),
           );
+          expect(
+            perms.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            perms.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
+          );
         },
       );
       test(
@@ -111,6 +135,14 @@ void main() {
           );
           expect(
             perms.contains(["a", "e", "g"]),
+            false,
+          );
+          expect(
+          	perms.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            perms.contains(["a", "b", "c", "d"]),
             false,
           );
         },
@@ -177,6 +209,14 @@ void main() {
             compos.indexOf(["e", "c", "a"]),
             BigInt.from(11),
           );
+          expect(
+            compos.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            compos.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
+          );
         },
       );
       test(
@@ -188,6 +228,14 @@ void main() {
           );
           expect(
             compos.contains(["a", "e", "g"]),
+            false,
+          );
+          expect(
+          	compos.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            compos.contains(["a", "b", "c", "d"]),
             false,
           );
         },
@@ -244,6 +292,14 @@ void main() {
             amals.indexOf(["e", "c", "a"]),
             BigInt.from(110),
           );
+          expect(
+            amals.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            amals.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
+          );
         },
       );
       test(
@@ -255,6 +311,14 @@ void main() {
           );
           expect(
             amals.contains(["a", "e", "g"]),
+            false,
+          );
+          expect(
+          	amals.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            amals.contains(["a", "b", "c", "d"]),
             false,
           );
         },

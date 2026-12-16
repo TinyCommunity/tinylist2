@@ -25,6 +25,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         combination(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+    	arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems) &&
         isListUnique(arrangement);
     _indexOfRef =
@@ -48,6 +49,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         permutation(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+    	arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems) &&
         isListUnique(arrangement);
     _indexOfRef =
@@ -71,6 +73,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         composition(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+    	arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems);
     _indexOfRef =
         (List<T> arrangement) => inverseComposition(arrangement, originalItems);
@@ -94,6 +97,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         amalgam(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+    	arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems);
     _indexOfRef =
         (List<T> arrangement) => inverseAmalgam(arrangement, originalItems);
