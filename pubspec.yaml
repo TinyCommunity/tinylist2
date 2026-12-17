@@ -7,10 +7,6 @@ homepage: https://github.com/TinyCommunity/tinylist2
 environment:
   sdk: ^3.0.0
 
-dependencies:
-  lint: ^2.14.0
-
 dev_dependencies:
-  test:
-
-strong-mode: true
+  test: ^1.25.0
+  lint: ^2.14.0
