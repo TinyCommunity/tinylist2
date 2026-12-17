@@ -4,6 +4,7 @@ class TinyList<T> {
   late final List<T> originalItems;
   late final int? _r;
   late final BigInt _length;
+  late final String _typeName;
   late final List<T> Function(BigInt) _operatorSubscriptRef;
   late final bool Function(List<T>) _containsRef;
   late final BigInt Function(List<T>) _indexOfRef;
@@ -22,6 +23,7 @@ class TinyList<T> {
           originalItems, "items", "Items are not unique.");
     }
     _length = nCr(originalItems.length, _r!);
+    _typeName = "combinations";
     _operatorSubscriptRef = (BigInt index) =>
         combination(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
@@ -45,6 +47,7 @@ class TinyList<T> {
           originalItems, "items", "Items are not unique.");
     }
     _length = nPr(originalItems.length, _r!);
+    _typeName = "permutations";
     _operatorSubscriptRef = (BigInt index) =>
         permutation(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
@@ -68,6 +71,7 @@ class TinyList<T> {
           originalItems, "items", "Items are not unique.");
     }
     _length = nCr(originalItems.length + _r! - 1, _r!);
+    _typeName = "compositions";
     _operatorSubscriptRef = (BigInt index) =>
         composition(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
@@ -91,6 +95,7 @@ class TinyList<T> {
           originalItems, "items", "Items are not unique.");
     }
     _length = BigInt.from(originalItems.length).pow(_r!);
+    _typeName = "amalgams";
     _operatorSubscriptRef = (BigInt index) =>
         amalgam(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
@@ -110,6 +115,7 @@ class TinyList<T> {
           originalItems, "items", "Items are not unique.");
     }
     _length = BigInt.one << originalItems.length;
+    _typeName = "subsets";
     _operatorSubscriptRef =
         (BigInt index) => subset(adjustedIndex(index, _length), originalItems);
     _containsRef = (List<T> arrangement) =>
@@ -134,6 +140,7 @@ class TinyList<T> {
       items.length + 1,
       (int r) => nPr(originalItems.length, r),
     ).fold<BigInt>(BigInt.zero, (a, b) => a + b);
+    _typeName = "compounds";
     _operatorSubscriptRef = (BigInt index) =>
         compound(adjustedIndex(index, _length), originalItems);
     _containsRef = (List<T> arrangement) =>
@@ -210,6 +217,8 @@ class TinyList<T> {
           sublist(length - BigInt.one) == other.sublist(other.length - BigInt.one); //todo
 */
   @override
-  String toString() =>
-      "Pseudo-list containing all $_length arrangements ($_r- of items from $originalItems)";
+  String toString() {
+    final String label = _r == null ? _typeName : "$_r-$_typeName";
+    return "Pseudo-list containing all $_length $label of items from $originalItems.";
+  }
 }
