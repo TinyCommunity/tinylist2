@@ -82,6 +82,14 @@ void main() {
               ["a", "c", "e"]
             ],
           );
+          expect(
+            combos.sublist(BigInt.from(4), BigInt.from(4)),
+            isEmpty,
+          );
+          expect(
+            combos.sublist(combos.length),
+            isEmpty,
+          );
         },
       );
     },
@@ -350,6 +358,10 @@ void main() {
             [
               ["e", "c", "a"]
             ],
+          );
+          expect(
+            TinyList.amalgam(<String>[], 3).sublist(BigInt.zero),
+            isEmpty,
           );
         },
       );

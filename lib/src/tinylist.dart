@@ -194,11 +194,9 @@ class TinyList<T> {
 
   Iterable<List<T>> getRange(BigInt start, BigInt end) sync* {
     _checkValidRange(start, end);
-    BigInt index = start;
-    do {
-      yield this[adjustedIndex(index, _length)];
-    } while (adjustedIndex(index += BigInt.one, _length) !=
-        adjustedIndex(end, _length));
+    for (BigInt index = start; index < end; index += BigInt.one) {
+      yield this[index];
+    }
   }
 
 /*
