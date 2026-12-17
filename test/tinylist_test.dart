@@ -204,6 +204,18 @@ void main() {
             compos.length,
             BigInt.from(35),
           );
+          expect(
+            TinyList.composition(<String>[], 0).length,
+            BigInt.one,
+          );
+          expect(
+            TinyList.composition(<String>[], 1).length,
+            BigInt.zero,
+          );
+          expect(
+            TinyList.composition(<String>[], 3).length,
+            BigInt.zero,
+          );
         },
       );
       test(
@@ -254,6 +266,14 @@ void main() {
           expect(
             compos[BigInt.from(11)],
             ["a", "c", "e"],
+          );
+          expect(
+            TinyList.composition(bagOfItems, 0)[BigInt.zero],
+            isEmpty,
+          );
+          expect(
+            TinyList.composition(<String>[], 0)[BigInt.zero],
+            isEmpty,
           );
         },
       );

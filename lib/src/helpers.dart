@@ -13,10 +13,20 @@ BigInt fact(int n) {
 }
 
 // Calculates the number of permutations of `r` items taken from `n`.
-BigInt nPr(int n, int r) => fact(n) ~/ fact(n - r);
+BigInt nPr(int n, int r) {
+  if (n < 0 || r < 0 || r > n) {
+    return BigInt.zero;
+  }
+  return fact(n) ~/ fact(n - r);
+}
 
 // Calculates the number of combinations of `r` items taken from `n`.
-BigInt nCr(int n, int r) => nPr(n, r) ~/ fact(r);
+BigInt nCr(int n, int r) {
+  if (n < 0 || r < 0 || r > n) {
+    return BigInt.zero;
+  }
+  return nPr(n, r) ~/ fact(r);
+}
 
 // Returns the items in `arrangement` in the same order as they appear in `items`.
 List<T> sortedArrangement<T>(List<T> arrangement, List<T> items) =>
@@ -113,6 +123,9 @@ BigInt inverseCombination<T>(List<T> combination, List<T> items) {
 
 // Gives `k`th composition in the ordered list of compositions of `r` items taken from `items`.
 List<T> composition<T>(BigInt kComposition, int r, List<T> items) {
+  if (r == 0) {
+    return <T>[];
+  }
   BigInt k = kComposition;
   final int n = items.length;
   int position = 0;
@@ -121,9 +134,6 @@ List<T> composition<T>(BigInt kComposition, int r, List<T> items) {
     k -= d;
     position += 1;
     d = nCr(n + r - position - 2, r - 1);
-  }
-  if (r == 0) {
-    return <T>[];
   }
   final List<T> tail = items.sublist(position);
   return <T>[

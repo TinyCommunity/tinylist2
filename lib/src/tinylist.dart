@@ -69,11 +69,12 @@ class TinyList<T> {
       throw ArgumentError.value(
           originalItems, "items", "Items are not unique.");
     }
-    _length = nCr(originalItems.length + _r! - 1, _r!);
+    _length =
+        _r == 0 ? BigInt.one : nCr(originalItems.length + _r! - 1, _r!);
     _operatorSubscriptRef = (BigInt index) =>
         composition(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
-    	arrangement.length == _r &&
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems);
     _indexOfRef =
         (List<T> arrangement) => inverseComposition(arrangement, originalItems);
