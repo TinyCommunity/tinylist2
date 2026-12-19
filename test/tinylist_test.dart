@@ -473,4 +473,33 @@ void main() {
       );
     },
   );
+
+  group(
+    "TinyList",
+    () {
+      test(
+        "== and hashCode",
+        () {
+          final TinyList<String> c1 = TinyList.combination(bagOfItems, 3);
+          final TinyList<String> c2 =
+              TinyList.combination(List<String>.of(bagOfItems), 3);
+          final TinyList<String> p1 = TinyList.permutation(bagOfItems, 3);
+          final TinyList<String> cDiffR = TinyList.combination(bagOfItems, 2);
+          final TinyList<String> cDiffOrder =
+              TinyList.combination(bagOfItems.reversed.toList(), 3);
+          final TinyList<String> s1 = TinyList.subset(bagOfItems);
+          final TinyList<String> s2 =
+              TinyList.subset(List<String>.of(bagOfItems));
+
+          expect(c1 == c2, true);
+          expect(c1.hashCode, c2.hashCode);
+          expect(s1 == s2, true);
+          expect(s1.hashCode, s2.hashCode);
+          expect(c1 == p1, false);
+          expect(c1 == cDiffR, false);
+          expect(c1 == cDiffOrder, false);
+        },
+      );
+    },
+  );
 }
