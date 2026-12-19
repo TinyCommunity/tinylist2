@@ -68,6 +68,31 @@ void main() {
           );
         },
       );
+      test(
+        ".iterable",
+        () {
+          expect(
+            combos.iterable.length,
+            10,
+          );
+          expect(
+            combos.iterable.first,
+            ["a", "b", "c"],
+          );
+          expect(
+            combos.iterable.last,
+            ["c", "d", "e"],
+          );
+          expect(
+            combos.iterable.elementAt(4),
+            ["a", "c", "e"],
+          );
+          expect(
+            TinyList.amalgam(<String>[], 3).iterable,
+            isEmpty,
+          );
+        },
+      );
     },
   );
 
@@ -145,6 +170,14 @@ void main() {
           );
         },
       );
+      test(
+        ".iterable",
+        () {
+          expect(perms.iterable.length, 60);
+          expect(perms.iterable.first, ["a", "b", "c"]);
+          expect(perms.iterable.last, ["d", "c", "e"]);
+        },
+      );
     },
   );
 
@@ -210,6 +243,14 @@ void main() {
               ["a", "c", "e"]
             ],
           );
+        },
+      );
+      test(
+        ".iterable",
+        () {
+          expect(compos.iterable.length, 35);
+          expect(compos.iterable.first, ["a", "a", "a"]);
+          expect(compos.iterable.last, ["e", "e", "e"]);
         },
       );
     },
@@ -287,6 +328,14 @@ void main() {
               ["e", "c", "a"]
             ],
           );
+        },
+      );
+      test(
+        ".iterable",
+        () {
+          expect(amals.iterable.length, 125);
+          expect(amals.iterable.first, ["a", "a", "a"]);
+          expect(amals.iterable.last, ["e", "e", "e"]);
         },
       );
     },
@@ -380,6 +429,14 @@ void main() {
           );
         },
       );
+      test(
+        ".iterable",
+        () {
+          expect(subs.iterable.length, 32);
+          expect(subs.iterable.first, isEmpty);
+          expect(subs.iterable.last, ["a", "b", "c", "d", "e"]);
+        },
+      );
     },
   );
 
@@ -469,6 +526,14 @@ void main() {
               ["a", "b", "c", "d", "e"]
             ],
           );
+        },
+      );
+      test(
+        ".iterable",
+        () {
+          expect(comps.iterable.length, 326);
+          expect(comps.iterable.first, isEmpty);
+          expect(comps.iterable.last, ["b", "a", "c", "d", "e"]);
         },
       );
     },
