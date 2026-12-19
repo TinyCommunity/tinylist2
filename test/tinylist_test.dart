@@ -68,6 +68,31 @@ void main() {
           );
         },
       );
+      test(
+        ".iterable",
+        () {
+          expect(
+            combos.iterable.length,
+            10,
+          );
+          expect(
+            combos.iterable.first,
+            ["a", "b", "c"],
+          );
+          expect(
+            combos.iterable.last,
+            ["c", "d", "e"],
+          );
+          expect(
+            combos.iterable.elementAt(4),
+            ["a", "c", "e"],
+          );
+          expect(
+            TinyList.amalgam(<String>[], 3).iterable,
+            isEmpty,
+          );
+        },
+      );
     },
   );
 
