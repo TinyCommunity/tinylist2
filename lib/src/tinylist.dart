@@ -25,6 +25,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         combination(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems) &&
         isListUnique(arrangement);
     _indexOfRef =
@@ -48,6 +49,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         permutation(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems) &&
         isListUnique(arrangement);
     _indexOfRef =
@@ -67,10 +69,11 @@ class TinyList<T> {
       throw ArgumentError.value(
           originalItems, "items", "Items are not unique.");
     }
-    _length = nCr(originalItems.length + _r! - 1, _r!);
+    _length = _r == 0 ? BigInt.one : nCr(originalItems.length + _r! - 1, _r!);
     _operatorSubscriptRef = (BigInt index) =>
         composition(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems);
     _indexOfRef =
         (List<T> arrangement) => inverseComposition(arrangement, originalItems);
@@ -94,6 +97,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         amalgam(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems);
     _indexOfRef =
         (List<T> arrangement) => inverseAmalgam(arrangement, originalItems);
@@ -149,7 +153,13 @@ class TinyList<T> {
   // The number of arrangements 'contained' in this pseudo-list
   BigInt get length => _length;
 
-  List<T> operator [](BigInt index) => _operatorSubscriptRef(index);
+  List<T> operator [](BigInt index) {
+    if (_length == BigInt.zero) {
+      throw RangeError("Cannot access index $index of an empty TinyList.");
+    }
+    return _operatorSubscriptRef(index);
+  }
+
   // Finding whether the structure contains `arrangement`
   bool contains(List<T> arrangement) => _containsRef(arrangement);
 
@@ -190,12 +200,15 @@ class TinyList<T> {
 
   Iterable<List<T>> getRange(BigInt start, BigInt end) sync* {
     _checkValidRange(start, end);
-    BigInt index = start;
-    do {
-      yield this[adjustedIndex(index, _length)];
-    } while (adjustedIndex(index += BigInt.one, _length) !=
-        adjustedIndex(end, _length));
+    for (BigInt index = start; index < end; index += BigInt.one) {
+      yield this[index];
+    }
   }
+
+  /// A lazy [Iterable] over all arrangements contained in this pseudo-list.
+  Iterable<List<T>> get iterable => _length == BigInt.zero
+      ? const Iterable<Never>.empty()
+      : getRange(BigInt.zero, _length);
 
   @override
   bool operator ==(Object other) =>
