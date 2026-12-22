@@ -198,7 +198,9 @@ class TinyList<T> {
   }
 
   /// A lazy [Iterable] over all arrangements contained in this pseudo-list.
-  Iterable<List<T>> get iterable => getRange(BigInt.zero, _length);
+  Iterable<List<T>> get iterable => _length == BigInt.zero
+      ? const Iterable<Never>.empty()
+      : getRange(BigInt.zero, _length);
 
 /*
   @override
