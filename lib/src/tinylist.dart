@@ -25,7 +25,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         combination(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
-    	arrangement.length == _r &&
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems) &&
         isListUnique(arrangement);
     _indexOfRef =
@@ -49,7 +49,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         permutation(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
-    	arrangement.length == _r &&
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems) &&
         isListUnique(arrangement);
     _indexOfRef =
@@ -69,8 +69,7 @@ class TinyList<T> {
       throw ArgumentError.value(
           originalItems, "items", "Items are not unique.");
     }
-    _length =
-        _r == 0 ? BigInt.one : nCr(originalItems.length + _r! - 1, _r!);
+    _length = _r == 0 ? BigInt.one : nCr(originalItems.length + _r! - 1, _r!);
     _operatorSubscriptRef = (BigInt index) =>
         composition(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
@@ -98,7 +97,7 @@ class TinyList<T> {
     _operatorSubscriptRef = (BigInt index) =>
         amalgam(adjustedIndex(index, _length), _r!, originalItems);
     _containsRef = (List<T> arrangement) =>
-    	arrangement.length == _r &&
+        arrangement.length == _r &&
         itemsExistInUniversal(arrangement, originalItems);
     _indexOfRef =
         (List<T> arrangement) => inverseAmalgam(arrangement, originalItems);
@@ -154,7 +153,13 @@ class TinyList<T> {
   // The number of arrangements 'contained' in this pseudo-list
   BigInt get length => _length;
 
-  List<T> operator [](BigInt index) => _operatorSubscriptRef(index);
+  List<T> operator [](BigInt index) {
+    if (_length == BigInt.zero) {
+      throw RangeError("Cannot access index $index of an empty TinyList.");
+    }
+    return _operatorSubscriptRef(index);
+  }
+
   // Finding whether the structure contains `arrangement`
   bool contains(List<T> arrangement) => _containsRef(arrangement);
 
