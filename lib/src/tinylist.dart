@@ -197,6 +197,11 @@ class TinyList<T> {
         adjustedIndex(end, _length));
   }
 
+  /// A lazy [Iterable] over all arrangements contained in this pseudo-list.
+  Iterable<List<T>> get iterable => _length == BigInt.zero
+      ? const Iterable<Never>.empty()
+      : getRange(BigInt.zero, _length);
+
 /*
   @override
   bool operator ==(Object other) =>

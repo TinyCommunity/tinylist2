@@ -806,6 +806,10 @@ final BigInt end = BigInt.two;
 final Iterable<List<T>> newList = list.getRange(start, end);
 ```
 
+#### `.iterable`
+
+Return a lazy `Iterable<List<T>>` over all arrangements 'contained' in this pseudo-list.
+
 ## Extensions
 
 `tinylist2` provides extensions that allow us to generate combinatoric arrangements directly from lists...
