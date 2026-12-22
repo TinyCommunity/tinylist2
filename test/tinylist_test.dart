@@ -33,6 +33,14 @@ void main() {
             combos.indexOf(["e", "c", "a"]),
             BigInt.from(4),
           );
+          expect(
+            combos.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            combos.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
+          );
         },
       );
       test(
@@ -44,6 +52,14 @@ void main() {
           );
           expect(
             combos.contains(["a", "e", "g"]),
+            false,
+          );
+          expect(
+            combos.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            combos.contains(["a", "b", "c", "d"]),
             false,
           );
         },
@@ -65,6 +81,14 @@ void main() {
             [
               ["a", "c", "e"]
             ],
+          );
+          expect(
+            combos.sublist(BigInt.from(4), BigInt.from(4)),
+            isEmpty,
+          );
+          expect(
+            combos.sublist(combos.length),
+            isEmpty,
           );
         },
       );
@@ -125,6 +149,14 @@ void main() {
             perms.indexOf(["e", "c", "a"]),
             BigInt.from(27),
           );
+          expect(
+            perms.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            perms.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
+          );
         },
       );
       test(
@@ -136,6 +168,14 @@ void main() {
           );
           expect(
             perms.contains(["a", "e", "g"]),
+            false,
+          );
+          expect(
+            perms.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            perms.contains(["a", "b", "c", "d"]),
             false,
           );
         },
@@ -197,6 +237,18 @@ void main() {
             compos.length,
             BigInt.from(35),
           );
+          expect(
+            TinyList.composition(<String>[], 0).length,
+            BigInt.one,
+          );
+          expect(
+            TinyList.composition(<String>[], 1).length,
+            BigInt.zero,
+          );
+          expect(
+            TinyList.composition(<String>[], 3).length,
+            BigInt.zero,
+          );
         },
       );
       test(
@@ -209,6 +261,14 @@ void main() {
           expect(
             compos.indexOf(["e", "c", "a"]),
             BigInt.from(11),
+          );
+          expect(
+            compos.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            compos.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
           );
         },
       );
@@ -223,6 +283,14 @@ void main() {
             compos.contains(["a", "e", "g"]),
             false,
           );
+          expect(
+            compos.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            compos.contains(["a", "b", "c", "d"]),
+            false,
+          );
         },
       );
       test(
@@ -231,6 +299,18 @@ void main() {
           expect(
             compos[BigInt.from(11)],
             ["a", "c", "e"],
+          );
+          expect(
+            TinyList.composition(bagOfItems, 0)[BigInt.zero],
+            isEmpty,
+          );
+          expect(
+            TinyList.composition(<String>[], 0)[BigInt.zero],
+            isEmpty,
+          );
+          expect(
+            () => TinyList.composition(<String>[], 1)[BigInt.zero],
+            throwsRangeError,
           );
         },
       );
@@ -242,6 +322,10 @@ void main() {
             [
               ["a", "c", "e"]
             ],
+          );
+          expect(
+            TinyList.composition(<String>[], 1).sublist(BigInt.zero),
+            isEmpty,
           );
         },
       );
@@ -285,6 +369,14 @@ void main() {
             amals.indexOf(["e", "c", "a"]),
             BigInt.from(110),
           );
+          expect(
+            amals.indexOf(["a", "c"]),
+            BigInt.from(-1),
+          );
+          expect(
+            amals.indexOf(["a", "b", "c", "d"]),
+            BigInt.from(-1),
+          );
         },
       );
       test(
@@ -296,6 +388,14 @@ void main() {
           );
           expect(
             amals.contains(["a", "e", "g"]),
+            false,
+          );
+          expect(
+            amals.contains(["a", "c"]),
+            false,
+          );
+          expect(
+            amals.contains(["a", "b", "c", "d"]),
             false,
           );
         },
@@ -310,6 +410,10 @@ void main() {
           expect(
             amals[BigInt.from(110)],
             ["e", "c", "a"],
+          );
+          expect(
+            () => TinyList.amalgam(<String>[], 3)[BigInt.zero],
+            throwsRangeError,
           );
         },
       );
@@ -327,6 +431,10 @@ void main() {
             [
               ["e", "c", "a"]
             ],
+          );
+          expect(
+            TinyList.amalgam(<String>[], 3).sublist(BigInt.zero),
+            isEmpty,
           );
         },
       );
