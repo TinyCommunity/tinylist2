@@ -210,19 +210,49 @@ class TinyList<T> {
       ? const Iterable<Never>.empty()
       : getRange(BigInt.zero, _length);
 
-/*
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is TinyList &&
+      other is TinyList<T> &&
           runtimeType == other.runtimeType &&
-          originalItems == other.originalItems && //todo
+          _listEquals(originalItems, other.originalItems) &&
           r == other.r &&
           length == other.length &&
-          sublist(BigInt.zero, BigInt.one) == other.sublist(BigInt.zero, BigInt.one) && //todo
-          sublist(length - BigInt.one) == other.sublist(other.length - BigInt.one); //todo
-*/
+          (length == BigInt.zero ||
+              (_listEquals(this[BigInt.zero], other[BigInt.zero]) &&
+                  _listEquals(
+                    this[length - BigInt.one],
+                    other[other.length - BigInt.one],
+                  )));
+
+  @override
+  int get hashCode => Object.hash(
+        runtimeType,
+        Object.hashAll(originalItems),
+        r,
+        length,
+        length == BigInt.zero ? null : Object.hashAll(this[BigInt.zero]),
+        length == BigInt.zero
+            ? null
+            : Object.hashAll(this[length - BigInt.one]),
+      );
+
   @override
   String toString() =>
       "Pseudo-list containing all $_length arrangements ($_r- of items from $originalItems)";
+}
+
+bool _listEquals<T>(List<T> a, List<T> b) {
+  if (identical(a, b)) {
+    return true;
+  }
+  if (a.length != b.length) {
+    return false;
+  }
+  for (int index = 0; index < a.length; index++) {
+    if (a[index] != b[index]) {
+      return false;
+    }
+  }
+  return true;
 }
